@@ -1,0 +1,11 @@
+account_id,name,domain,domain_aliases,parent_account_id,owner_id,region,segment,icp_tier,lifecycle,open_opportunity
+acc-001,Northwind Freight (synthetic),northwindfreight.example,nwfreight.example;northwind-group.example,,rep_amara,UKI,enterprise,A,prospect,false
+acc-002,Northwind Freight GmbH (synthetic),northwind-dach.example,,acc-001,,DACH,mid_market,B,prospect,false
+acc-003,Brightwell Health (synthetic),brightwell.example,,,rep_farid,UKI,mid_market,B,prospect,false
+acc-004,Calder Robotics (synthetic),calder.example,,,rep_dev,NA,enterprise,A,prospect,true
+acc-005,Calder Robotics Canada (synthetic),calder-ca.example,,acc-004,rep_elena,NA,mid_market,B,prospect,false
+acc-006,Dunmore Retail (synthetic),dunmore.example,,,rep_ben,UKI,mid_market,B,prospect,false
+acc-007,Elmstead Foods (synthetic),elmstead.example,,,,NA,mid_market,B,prospect,false
+acc-008,Fairhaven Insurance (synthetic),fairhaven.example,,,rep_chloe,DACH,mid_market,A,prospect,false
+acc-009,Gorseway Media (synthetic),gorseway.example,,,rep_dev,NA,enterprise,C,prospect,false
+acc-010,Hartfield Analytics (synthetic),hartfield.example,,,rep_elena,NA,mid_market,A,customer,true

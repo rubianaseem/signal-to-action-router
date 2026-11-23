@@ -1,0 +1,147 @@
+{
+  "accounts": {
+    "acc-001": {
+      "rules_version": "rules.v2",
+      "signal_priority": "high",
+      "signal_score": 84.5
+    },
+    "acc-002": {
+      "owner_id": "rep_amara",
+      "previous_owner_id": null,
+      "reason": "inherit_parent_owner",
+      "rules_version": "rules.v2",
+      "signal_priority": "normal",
+      "signal_score": 30.3
+    },
+    "acc-008": {
+      "rules_version": "rules.v2",
+      "signal_priority": "normal",
+      "signal_score": 31.7
+    },
+    "acc-010": {
+      "rules_version": "rules.v2",
+      "signal_priority": "normal",
+      "signal_score": 38.3
+    }
+  },
+  "effects": [
+    {
+      "crm_id": "crm-00001",
+      "op_key": "bdfd96347e85c2163ad55b1beaf4962b243cd7342c66ab99d8fe713440100823",
+      "type": "upsert_signal_summary"
+    },
+    {
+      "crm_id": "crm-00002",
+      "op_key": "b88f7d5fe326a2dd248e344ab64aaa38b47de20f0da8bc08887f1c916ab2ef9c",
+      "type": "create_task"
+    },
+    {
+      "crm_id": "crm-00003",
+      "op_key": "d441d023e442360116439a8c3e94903287d6442d8e8029f00713f36a3c1e5d34",
+      "type": "upsert_signal_summary"
+    },
+    {
+      "crm_id": "crm-00004",
+      "op_key": "5dd7a25b9748f0c2abdef3f2c3ff070d820e1c2dea2ac2904aa0a898237cb935",
+      "type": "create_task"
+    },
+    {
+      "crm_id": "crm-00005",
+      "op_key": "ace803c463ca39e38bdef1551bff7c12d5dfa57cca40f381049eb400282285db",
+      "type": "upsert_signal_summary"
+    },
+    {
+      "crm_id": "crm-00006",
+      "op_key": "3069554e7a650065e3b9578b49c935c1d9a2843d2639c776220990493a9e1097",
+      "type": "update_owner"
+    },
+    {
+      "crm_id": "crm-00007",
+      "op_key": "38eb92be0155b673e0d71a72a3261b3442297fb4de53c918301018a225ae1814",
+      "type": "upsert_signal_summary"
+    },
+    {
+      "crm_id": "crm-00008",
+      "op_key": "80ed09bf56cdb4cd58eecd55109ea28eba43a00227c74b452fd411b0f1df080a",
+      "type": "create_task"
+    },
+    {
+      "crm_id": "crm-00009",
+      "op_key": "d27994f7df935c14b3c559e23de0d23f4ff2fae9aa7337e1e6eaa204d82d996e",
+      "type": "create_task"
+    }
+  ],
+  "idempotency": {
+    "3069554e7a650065e3b9578b49c935c1d9a2843d": {
+      "crm_id": "crm-00006",
+      "status": "ok"
+    },
+    "38eb92be0155b673e0d71a72a3261b3442297fb4": {
+      "crm_id": "crm-00007",
+      "status": "ok"
+    },
+    "5dd7a25b9748f0c2abdef3f2c3ff070d820e1c2d": {
+      "crm_id": "crm-00004",
+      "status": "ok"
+    },
+    "80ed09bf56cdb4cd58eecd55109ea28eba43a002": {
+      "crm_id": "crm-00008",
+      "status": "ok"
+    },
+    "ace803c463ca39e38bdef1551bff7c12d5dfa57c": {
+      "crm_id": "crm-00005",
+      "status": "ok"
+    },
+    "b88f7d5fe326a2dd248e344ab64aaa38b47de20f": {
+      "crm_id": "crm-00002",
+      "status": "ok"
+    },
+    "bdfd96347e85c2163ad55b1beaf4962b243cd734": {
+      "crm_id": "crm-00001",
+      "status": "ok"
+    },
+    "d27994f7df935c14b3c559e23de0d23f4ff2fae9": {
+      "crm_id": "crm-00009",
+      "status": "ok"
+    },
+    "d441d023e442360116439a8c3e94903287d6442d": {
+      "crm_id": "crm-00003",
+      "status": "ok"
+    }
+  },
+  "seq": 9,
+  "tasks": [
+    {
+      "account_id": "acc-001",
+      "brief": "briefs/acc-001.md",
+      "id": "crm-00002",
+      "owner_id": "rep_amara",
+      "priority": "high",
+      "subject": "[high] Signals on Northwind Freight (synthetic): review brief"
+    },
+    {
+      "account_id": "acc-010",
+      "brief": "briefs/acc-010.md",
+      "id": "crm-00004",
+      "owner_id": "rep_elena",
+      "priority": "normal",
+      "subject": "[normal] Signals on Hartfield Analytics (synthetic): review brief"
+    },
+    {
+      "account_id": "acc-002",
+      "brief": "briefs/acc-002.md",
+      "id": "crm-00008",
+      "owner_id": "rep_amara",
+      "priority": "normal",
+      "subject": "[normal] Signals on Northwind Freight GmbH (synthetic): review brief"
+    },
+    {
+      "account_id": "acc-008",
+      "brief": "briefs/acc-008.md",
+      "id": "crm-00009",
+      "owner_id": "rep_chloe",
+      "priority": "normal",
+      "subject": "[normal] Signals on Fairhaven Insurance (synthetic): review brief"
+    }
+  ]
+}

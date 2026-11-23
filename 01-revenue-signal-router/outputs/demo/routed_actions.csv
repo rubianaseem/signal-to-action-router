@@ -1,0 +1,10 @@
+account_id,account_name,decision,owner,priority,score,signal_types,reason,requires_approval,brief
+acc-001,Northwind Freight (synthetic),route,rep_amara,high,84.5,budget_confirmed;crm_meeting_booked;intent_topic_surge;pricing_page_visit;product_signup;product_usage_spike,existing_owner,False,briefs/acc-001.md
+acc-010,Hartfield Analytics (synthetic),route,rep_elena,normal,38.3,crm_email_reply;product_usage_spike;seat_limit_reached,existing_owner,False,briefs/acc-010.md
+acc-005,Calder Robotics Canada (synthetic),review,revops_review,normal,34.7,demo_page_visit;intent_topic_surge;product_usage_spike,"parent_child_owner_conflict (owner rep_elena, parent acc-004 owner rep_dev)",True,briefs/acc-005.md
+acc-008,Fairhaven Insurance (synthetic),route,rep_chloe,normal,31.7,demo_page_visit;product_usage_spike,existing_owner,False,briefs/acc-008.md
+acc-002,Northwind Freight GmbH (synthetic),route,rep_amara,normal,30.3,demo_page_visit;hiring_gtm_ops;product_signup,inherit_parent_owner (child of acc-001),True,briefs/acc-002.md
+acc-003,Brightwell Health (synthetic),review,revops_review,normal,29.4,crm_email_reply;evaluating_alternatives;pricing_page_visit,owner_inactive (CRM owner rep_farid is inactive or unknown),True,briefs/acc-003.md
+acc-007,Elmstead Foods (synthetic),route,rep_elena,normal,27.6,pricing_page_visit;product_signup;webinar_attended,territory_rule_5,True,briefs/acc-007.md
+acc-006,Dunmore Retail (synthetic),none,,,23.8,pricing_page_visit,score 23.8 below route threshold 25; 1 distinct signal type(s); 2 needed,False,
+,quillstack.example,review,revops_review,normal,26.5,pricing_page_visit;product_signup;product_usage_spike,unknown_domain_new_account,True,

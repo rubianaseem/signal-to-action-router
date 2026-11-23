@@ -1,0 +1,21 @@
+account_id,name,domain,domain_aliases,parent_account_id,owner_id,region,segment,icp_tier,lifecycle,open_opportunity
+acc-h-001,Yarrow Logistics (synthetic),yarrow.example,,,rep_amara,UKI,enterprise,A,prospect,false
+acc-h-002,Zephyr Health (synthetic),zephyr.example,,,rep_ben,UKI,mid_market,A,prospect,false
+acc-h-003,Arbor Insurance (synthetic),arbor.example,,,rep_chloe,DACH,mid_market,B,prospect,false
+acc-h-004,Bramble Retail (synthetic),bramble.example,,,rep_dev,NA,enterprise,B,prospect,false
+acc-h-005,Cedar Energy (synthetic),cedar.example,,,rep_elena,NA,mid_market,B,prospect,false
+acc-h-006,Dune Energy (synthetic),dune.example,,,rep_amara,UKI,enterprise,A,prospect,false
+acc-h-007,Ether Media (synthetic),ether.example,,,rep_ben,UKI,mid_market,B,prospect,false
+acc-h-008,Flint Energy (synthetic),flint.example,,,rep_chloe,DACH,mid_market,A,prospect,false
+acc-h-009,Grove Analytics (synthetic),grove.example,,,rep_dev,NA,enterprise,A,prospect,false
+acc-h-010,Heron Logistics (synthetic),heron.example,,,rep_elena,NA,mid_market,A,prospect,false
+acc-h-011,Iris Analytics (synthetic),iris.example,irisgroup.example,,rep_amara,UKI,enterprise,A,prospect,false
+acc-h-012,Jade Media (synthetic),jade.example,jadegroup.example,,rep_ben,UKI,mid_market,A,prospect,false
+acc-h-013,Knoll Robotics (synthetic),knoll.example,knollgroup.example,,rep_chloe,DACH,mid_market,A,prospect,false
+acc-h-014,Lark Robotics (synthetic),lark.example,,,rep_dev,NA,enterprise,A,prospect,false
+acc-h-015,Moss Analytics (synthetic),moss.example,,acc-h-014,,NA,enterprise,B,prospect,false
+acc-h-016,Nova Logistics (synthetic),nova.example,,,rep_farid,UKI,mid_market,A,prospect,false
+acc-h-017,Oak Energy (synthetic),oak.example,,,,UKI,enterprise,B,prospect,false
+acc-h-018,Pine Foods (synthetic),pine.example,,,rep_elena,NA,mid_market,B,prospect,false
+acc-h-019,Quartz Logistics (synthetic),quartz.example,,,rep_amara,UKI,enterprise,A,prospect,false
+acc-h-020,Reef Media (synthetic),reef.example,,,rep_ben,UKI,mid_market,A,customer,false

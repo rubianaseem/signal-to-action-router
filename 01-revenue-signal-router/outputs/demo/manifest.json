@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-11-23T09:00:00Z",
+  "counts": {
+    "accepted": 35,
+    "accounts_scored": 8,
+    "duplicate_content": 1,
+    "duplicate_id": 1,
+    "held_items": 3,
+    "ops": 13,
+    "parse_errors": 1,
+    "rejected": 2,
+    "review_items": 2,
+    "stale": 3
+  },
+  "plan_sha256": "238c0896edea247d04c982e13b508e475bb5258b6b62d966778d98e5e6671ccd",
+  "rules_version": "rules.v2",
+  "run_id": "run-2a2cd2a76b7f"
+}

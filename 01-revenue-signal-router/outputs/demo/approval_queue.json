@@ -1,0 +1,61 @@
+{
+  "held": [
+    {
+      "account_id": "acc-002",
+      "account_name": "Northwind Freight GmbH (synthetic)",
+      "brief": "briefs/acc-002.md",
+      "item_id": "acct:acc-002",
+      "proposed_owner": "rep_amara",
+      "reasons": [
+        "owner change (inherit_parent_owner)"
+      ],
+      "score": 30.3
+    },
+    {
+      "account_id": "acc-007",
+      "account_name": "Elmstead Foods (synthetic)",
+      "brief": "briefs/acc-007.md",
+      "item_id": "acct:acc-007",
+      "proposed_owner": "rep_elena",
+      "reasons": [
+        "owner change (territory_rule_5)"
+      ],
+      "score": 27.6
+    },
+    {
+      "account_id": null,
+      "account_name": "quillstack.example",
+      "brief": "",
+      "item_id": "new:quillstack.example",
+      "proposed_owner": null,
+      "reasons": [
+        "new account create"
+      ],
+      "score": 26.5
+    }
+  ],
+  "how_to_approve": "python agent.py approve --run-dir <dir> --sha256 <plan hash> --approver <name> [--held acct:ID ...]",
+  "review": [
+    {
+      "account_id": "acc-005",
+      "account_name": "Calder Robotics Canada (synthetic)",
+      "action": "decide owner in the CRM yourself; no CRM op is planned",
+      "brief": "briefs/acc-005.md",
+      "detail": "owner rep_elena, parent acc-004 owner rep_dev",
+      "item_id": "acct:acc-005",
+      "reason": "parent_child_owner_conflict",
+      "score": 34.7
+    },
+    {
+      "account_id": "acc-003",
+      "account_name": "Brightwell Health (synthetic)",
+      "action": "decide owner in the CRM yourself; no CRM op is planned",
+      "brief": "briefs/acc-003.md",
+      "detail": "CRM owner rep_farid is inactive or unknown",
+      "item_id": "acct:acc-003",
+      "reason": "owner_inactive",
+      "score": 29.4
+    }
+  ],
+  "run_id": "run-2a2cd2a76b7f"
+}

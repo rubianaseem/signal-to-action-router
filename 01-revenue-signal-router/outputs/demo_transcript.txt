@@ -1,0 +1,39 @@
+== plan (rules.v2, offline template briefs, as of 2026-11-23 09:00 UTC)
+events: 35 accepted, 2 duplicates, 3 stale, 3 rejected to dead letter
+  route  Northwind Freight (synthetic)    -> rep_amara      high   score 84.5  existing_owner
+  route  Hartfield Analytics (synthetic)  -> rep_elena      normal score 38.3  existing_owner
+  review Calder Robotics Canada (syntheti -> revops_review  normal score 34.7  parent_child_owner_conflict (owner rep_elena, parent acc-004
+  route  Fairhaven Insurance (synthetic)  -> rep_chloe      normal score 31.7  existing_owner
+  route  Northwind Freight GmbH (syntheti -> rep_amara      normal score 30.3  inherit_parent_owner (child of acc-001)
+  review Brightwell Health (synthetic)    -> revops_review  normal score 29.4  owner_inactive (CRM owner rep_farid is inactive or unknown)
+  route  Elmstead Foods (synthetic)       -> rep_elena      normal score 27.6  territory_rule_5
+  none   Dunmore Retail (synthetic)       -> -                     score 23.8  score 23.8 below route threshold 25; 1 distinct signal type(
+  review quillstack.example               -> revops_review  normal score 26.5  unknown_domain_new_account
+plan sha256: 238c0896edea247d04c982e13b508e475bb5258b6b62d966778d98e5e6671ccd
+held items: ['acct:acc-002', 'acct:acc-007', 'new:quillstack.example']; review items: ['acct:acc-005', 'acct:acc-003']
+
+== approval gates
+execute before approval: REFUSED (not approved: run `python agent.py approve` with a named approver and the plan hash)
+approve as claude-agent (hash 238c0896..., held none): REFUSED ('claude-agent' is an agent, model or service identity and can never approve)
+approve as rubia (hash 238c0896..., held none): REFUSED (approval needs the full 64-character SHA-256 printed by `python agent.py show`)
+approve as rubia (hash 00000000..., held none): REFUSED (hash does not match crm_upsert_plan.json on disk; review the current plan and use its hash)
+approve as sdr-manager (hash 238c0896..., held ['acct:acc-002']): REFUSED (SDR manager (example) may approve the plan but not held items (owner changes, new accounts, low-coverage briefs))
+approve as rubia, held acct:acc-002 released: OK until 2026-11-24T09:00:00Z
+
+== execute against the MOCK CRM with injected faults
+crash injected on op-0002: process died after commit, before checkpoint
+429 waits honoured (Retry-After seconds): [2, 2]
+resume: {'applied': 6, 'deduplicated': 1, 'skipped_done': 1, 'held_not_approved': 4, 'dead_lettered': 1, 'retries': 5}
+duplicate CRM effects after crash + resume: 0
+dead letter: [('op-0006', '429 retry budget exhausted')]
+replay --event-id evt-1601: {'replayed': 1, 'applied': 1, 'deduplicated': 0, 'skipped_done': 0, 'held_not_approved': 4, 'dead_lettered': 0, 'retries': 0}
+re-run execute: {'applied': 0, 'deduplicated': 0, 'skipped_done': 9, 'held_not_approved': 4, 'dead_lettered': 0, 'retries': 0}
+mock CRM now: 4 tasks, 9 writes, duplicate effects 0
+held items written without approval: none
+
+== tamper checks
+audit.log chain: ok (153 records); approvals.jsonl chain: ok (1 records)
+execute after editing the plan: REFUSED (plan changed after approval; approval is void)
+plan file hash now 63756fb522f4... vs approved 238c0896edea...
+
+All data is synthetic. The CRM above is a local JSON file (outputs/demo/crm_state.json).

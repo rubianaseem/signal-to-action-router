@@ -1,0 +1,2 @@
+# The core system uses the Python standard library only (Python 3.10+). Nothing to install for offline mode.
+# For the optional Claude path: pip install -r requirements-optional.txt

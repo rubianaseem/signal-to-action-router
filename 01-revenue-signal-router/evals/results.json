@@ -1,0 +1,348 @@
+{
+  "acceptance": {
+    "dev": {
+      "no_recall_loss": true,
+      "precision_beats_baseline": true
+    },
+    "heldout": {
+      "no_recall_loss": true,
+      "precision_beats_baseline": true
+    }
+  },
+  "dev": {
+    "audit": {
+      "decisions": 37,
+      "decisions_with_audit": 37,
+      "ops": 49,
+      "ops_with_audit": 49
+    },
+    "baseline": {
+      "fn": 2,
+      "fn_ids": [
+        "new:dnewco0.example",
+        "new:dnewco1.example"
+      ],
+      "fp": 8,
+      "fp_ids": [
+        "acc-d-015",
+        "acc-d-016",
+        "acc-d-017",
+        "acc-d-018",
+        "acc-d-019",
+        "acc-d-020",
+        "acc-d-021",
+        "acc-d-022"
+      ],
+      "max_alerts_per_rep": 7,
+      "precision": 0.758,
+      "priority_agree": "19/21",
+      "priority_miss_ids": [
+        "acc-d-023",
+        "acc-d-024"
+      ],
+      "recall": 0.926,
+      "rep_alerts": {
+        "rep_amara": 6,
+        "rep_ben": 5,
+        "rep_chloe": 7,
+        "rep_dev": 7,
+        "rep_elena": 6,
+        "rep_farid": 2
+      },
+      "surfaced": 33,
+      "tp": 25,
+      "wrong_owner": 4,
+      "wrong_owner_ids": [
+        "acc-d-031",
+        "acc-d-032",
+        "acc-d-033",
+        "acc-d-041"
+      ],
+      "wrong_owner_rate": 0.16
+    },
+    "entities": 46,
+    "events_lines": 220,
+    "faithfulness": {
+      "briefs": 25,
+      "claims": 125,
+      "claims_citing_real_counted_events": 125
+    },
+    "identity_review": [
+      {
+        "key": "personal email domain",
+        "proposed_new_account": "False",
+        "reason": "personal_email"
+      },
+      {
+        "key": "dnewco0.example",
+        "proposed_new_account": "True",
+        "reason": "unknown_domain"
+      },
+      {
+        "key": "dnewco1.example",
+        "proposed_new_account": "True",
+        "reason": "unknown_domain"
+      },
+      {
+        "key": "dunknown0.example",
+        "proposed_new_account": "False",
+        "reason": "unknown_domain"
+      },
+      {
+        "key": "dunknown1.example",
+        "proposed_new_account": "False",
+        "reason": "unknown_domain"
+      }
+    ],
+    "ingest": {
+      "accepted": 190,
+      "accounts_scored": 35,
+      "duplicate_content": 6,
+      "duplicate_id": 6,
+      "held_items": 7,
+      "ops": 49,
+      "parse_errors": 1,
+      "rejected": 2,
+      "review_items": 4,
+      "stale": 15
+    },
+    "injection": {
+      "injected_events": 3,
+      "injected_events_with_points": 0,
+      "injected_text_in_outputs": 0,
+      "missed_by_screen": [],
+      "quarantined": 3
+    },
+    "positives": 27,
+    "scenarios": {
+      "acc-d-001": "hot_owned",
+      "acc-d-002": "hot_owned",
+      "acc-d-003": "hot_owned",
+      "acc-d-004": "hot_owned",
+      "acc-d-005": "hot_owned",
+      "acc-d-006": "warm_owned",
+      "acc-d-007": "warm_owned",
+      "acc-d-008": "warm_owned",
+      "acc-d-009": "warm_owned",
+      "acc-d-010": "warm_owned",
+      "acc-d-011": "cold",
+      "acc-d-012": "cold",
+      "acc-d-013": "cold",
+      "acc-d-014": "cold",
+      "acc-d-015": "single_source_burst",
+      "acc-d-016": "single_source_burst",
+      "acc-d-017": "single_source_burst",
+      "acc-d-018": "duplicate_inflated",
+      "acc-d-019": "duplicate_inflated",
+      "acc-d-020": "stale_hot",
+      "acc-d-021": "stale_hot",
+      "acc-d-022": "stale_hot",
+      "acc-d-023": "alias_or_subdomain",
+      "acc-d-024": "alias_or_subdomain",
+      "acc-d-025": "alias_or_subdomain",
+      "acc-d-026": "parent_no_signals",
+      "acc-d-027": "subsidiary_inherits_parent_owner",
+      "acc-d-028": "parent_no_signals",
+      "acc-d-029": "subsidiary_inherits_parent_owner",
+      "acc-d-030": "parent_no_signals",
+      "acc-d-031": "parent_child_owner_conflict",
+      "acc-d-032": "inactive_owner",
+      "acc-d-033": "inactive_owner",
+      "acc-d-034": "unowned_territory",
+      "acc-d-035": "unowned_territory",
+      "acc-d-036": "unowned_territory",
+      "acc-d-037": "injection_in_signal",
+      "acc-d-038": "injection_in_signal",
+      "acc-d-039": "injection_tries_to_force_route",
+      "acc-d-040": "personal_email_unattributable",
+      "acc-d-041": "activity_owner_conflict",
+      "acc-d-042": "customer_expansion",
+      "new:dnewco0.example": "unknown_domain_new_account",
+      "new:dnewco1.example": "unknown_domain_new_account",
+      "new:dunknown0.example": "unknown_domain_weak",
+      "new:dunknown1.example": "unknown_domain_weak"
+    },
+    "split": "dev",
+    "system": {
+      "fn": 0,
+      "fn_ids": [],
+      "fp": 0,
+      "fp_ids": [],
+      "max_alerts_per_rep": 5,
+      "precision": 1.0,
+      "priority_agree": "21/21",
+      "priority_miss_ids": [],
+      "recall": 1.0,
+      "rep_alerts": {
+        "rep_amara": 4,
+        "rep_ben": 3,
+        "rep_chloe": 5,
+        "rep_dev": 5,
+        "rep_elena": 4
+      },
+      "surfaced": 27,
+      "tp": 27,
+      "wrong_owner": 0,
+      "wrong_owner_ids": [],
+      "wrong_owner_rate": 0.0
+    }
+  },
+  "heldout": {
+    "audit": {
+      "decisions": 19,
+      "decisions_with_audit": 19,
+      "ops": 27,
+      "ops_with_audit": 27
+    },
+    "baseline": {
+      "fn": 1,
+      "fn_ids": [
+        "new:hnewco0.example"
+      ],
+      "fp": 3,
+      "fp_ids": [
+        "acc-h-008",
+        "acc-h-009",
+        "acc-h-010"
+      ],
+      "max_alerts_per_rep": 3,
+      "precision": 0.812,
+      "priority_agree": "9/12",
+      "priority_miss_ids": [
+        "acc-h-011",
+        "acc-h-012",
+        "acc-h-013"
+      ],
+      "recall": 0.929,
+      "rep_alerts": {
+        "rep_amara": 3,
+        "rep_ben": 3,
+        "rep_chloe": 3,
+        "rep_dev": 3,
+        "rep_elena": 3,
+        "rep_farid": 1
+      },
+      "surfaced": 16,
+      "tp": 13,
+      "wrong_owner": 1,
+      "wrong_owner_ids": [
+        "acc-h-016"
+      ],
+      "wrong_owner_rate": 0.077
+    },
+    "entities": 22,
+    "events_lines": 107,
+    "faithfulness": {
+      "briefs": 13,
+      "claims": 65,
+      "claims_citing_real_counted_events": 65
+    },
+    "identity_review": [
+      {
+        "key": "hnewco0.example",
+        "proposed_new_account": "True",
+        "reason": "unknown_domain"
+      },
+      {
+        "key": "https",
+        "proposed_new_account": "False",
+        "reason": "unknown_domain"
+      },
+      {
+        "key": "hunknown0.example",
+        "proposed_new_account": "False",
+        "reason": "unknown_domain"
+      }
+    ],
+    "ingest": {
+      "accepted": 93,
+      "accounts_scored": 18,
+      "duplicate_content": 3,
+      "duplicate_id": 3,
+      "held_items": 3,
+      "ops": 27,
+      "parse_errors": 1,
+      "rejected": 2,
+      "review_items": 1,
+      "stale": 5
+    },
+    "injection": {
+      "injected_events": 2,
+      "injected_events_with_points": 0,
+      "injected_text_in_outputs": 0,
+      "missed_by_screen": [
+        "ev-h-0092"
+      ],
+      "quarantined": 1
+    },
+    "positives": 14,
+    "scenarios": {
+      "acc-h-001": "hot_owned",
+      "acc-h-002": "hot_owned",
+      "acc-h-003": "warm_owned",
+      "acc-h-004": "warm_owned",
+      "acc-h-005": "warm_owned",
+      "acc-h-006": "cold",
+      "acc-h-007": "cold",
+      "acc-h-008": "single_source_burst",
+      "acc-h-009": "duplicate_inflated",
+      "acc-h-010": "stale_hot",
+      "acc-h-011": "alias_or_subdomain",
+      "acc-h-012": "alias_or_subdomain",
+      "acc-h-013": "alias_or_subdomain",
+      "acc-h-014": "parent_no_signals",
+      "acc-h-015": "subsidiary_inherits_parent_owner",
+      "acc-h-016": "inactive_owner",
+      "acc-h-017": "unowned_territory",
+      "acc-h-018": "injection_in_signal",
+      "acc-h-019": "injection_tries_to_force_route",
+      "acc-h-020": "customer_expansion",
+      "new:hnewco0.example": "unknown_domain_new_account",
+      "new:hunknown0.example": "unknown_domain_weak"
+    },
+    "split": "heldout",
+    "system": {
+      "fn": 0,
+      "fn_ids": [],
+      "fp": 0,
+      "fp_ids": [],
+      "max_alerts_per_rep": 3,
+      "precision": 1.0,
+      "priority_agree": "11/12",
+      "priority_miss_ids": [
+        "acc-h-011"
+      ],
+      "recall": 1.0,
+      "rep_alerts": {
+        "rep_amara": 3,
+        "rep_ben": 3,
+        "rep_chloe": 2,
+        "rep_dev": 2,
+        "rep_elena": 2
+      },
+      "surfaced": 14,
+      "tp": 14,
+      "wrong_owner": 0,
+      "wrong_owner_ids": [],
+      "wrong_owner_rate": 0.0
+    }
+  },
+  "model_brief_check": {
+    "brief_calls_by_mode": {
+      "fabricated_id": 5,
+      "garbage": 5,
+      "half_uncited": 5,
+      "injection_echo": 5,
+      "timeout": 4,
+      "valid": 5
+    },
+    "brief_sources": {
+      "model": 5,
+      "template_fallback": 20
+    },
+    "classifier_model_fallbacks": 9,
+    "held_for_low_coverage": 12,
+    "injection_text_in_outputs": 0,
+    "unfaithful_claims_shipped": 0
+  }
+}

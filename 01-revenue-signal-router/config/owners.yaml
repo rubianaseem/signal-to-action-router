@@ -1,0 +1,49 @@
+# Synthetic owners and territory rules (example names, not real people).
+# Territory rules are evaluated in `order`; the first match wins and the last rule is a catch-all,
+# the same shape as Salesforce lead assignment rule entries.
+version: owners.v1
+review_queue: revops_review
+owners:
+  - id: rep_amara
+    name: Amara Okafor (example)
+    active: true
+    capacity: 8
+  - id: rep_ben
+    name: Ben Hartley (example)
+    active: true
+    capacity: 8
+  - id: rep_chloe
+    name: Chloe Martin (example)
+    active: true
+    capacity: 8
+  - id: rep_dev
+    name: Dev Raman (example)
+    active: true
+    capacity: 8
+  - id: rep_elena
+    name: Elena Rossi (example)
+    active: true
+    capacity: 8
+  - id: rep_farid
+    name: Farid Haddad (example, left the team)
+    active: false
+    capacity: 0
+territory_rules:
+  - order: 1
+    match: {region: UKI, segment: enterprise}
+    owners: [rep_amara]
+  - order: 2
+    match: {region: UKI}
+    owners: [rep_ben, rep_amara]
+  - order: 3
+    match: {region: DACH}
+    owners: [rep_chloe]
+  - order: 4
+    match: {region: NA, segment: enterprise}
+    owners: [rep_dev]
+  - order: 5
+    match: {region: NA}
+    owners: [rep_elena, rep_dev]
+  - order: 99
+    match: {}
+    owners: [revops_review]

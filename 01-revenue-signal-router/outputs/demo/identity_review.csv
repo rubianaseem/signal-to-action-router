@@ -1,0 +1,3 @@
+reason,key,event_ids,score_if_new_account,proposed_new_account
+personal_email,personal email domain,evt-2001;evt-2002,12.2,False
+unknown_domain,quillstack.example,evt-1901;evt-1902;evt-1903,26.5,True

@@ -1,0 +1,31 @@
+# Versioned scoring rules. Changing any value means bumping `version`; the version is stamped on
+# every score, brief, plan and audit record so a routing decision can be replayed exactly.
+version: rules.v2  # v1 -> v2: route threshold 40 -> 25, tuned on the gold_v1 DEV split only (warm accounts scored 29-38 after decay)
+stale_after_days: 45        # events older than this (relative to --as-of) score zero and are logged as stale
+future_tolerance_hours: 24  # events dated further in the future are rejected to the dead letter
+half_life_days: 14          # recency decay: weight * 0.5 ** (age_days / half_life_days)
+account_cap: 100            # score ceiling per account, so one noisy account cannot flood a rep
+min_distinct_signal_types: 2  # one repeated signal type alone never routes
+thresholds:
+  route: 25                 # decayed, capped score needed to surface an account (v1 was 40)
+  high: 70                  # high priority at or above this
+icp_multiplier: {A: 1.0, B: 0.85, C: 0.6}
+lifecycle_multiplier: {prospect: 1.0, customer: 0.8, churned: 0.0}
+signals:                     # weight per event, cap per account per signal type
+  pricing_page_visit: {weight: 14, cap: 28}
+  demo_page_visit: {weight: 16, cap: 32}
+  docs_visit: {weight: 3, cap: 6}
+  blog_visit: {weight: 1, cap: 2}
+  product_signup: {weight: 15, cap: 30}
+  product_usage_spike: {weight: 18, cap: 36}
+  seat_limit_reached: {weight: 25, cap: 25}
+  intent_topic_surge: {weight: 10, cap: 20}
+  webinar_attended: {weight: 6, cap: 12}
+  crm_meeting_booked: {weight: 22, cap: 22}
+  crm_email_reply: {weight: 9, cap: 18}
+  hiring_gtm_ops: {weight: 10, cap: 10}        # free-text: job post for RevOps / Marketing Ops / CRM admin
+  evaluating_alternatives: {weight: 15, cap: 15} # free-text: note says they are comparing vendors
+  budget_confirmed: {weight: 18, cap: 18}       # free-text: note says budget is approved
+  churn_risk: {weight: 0, cap: 0}               # free-text: logged for CS, never routes to sales
+  irrelevant: {weight: 0, cap: 0}
+free_text_types: [job_post, crm_note, form_message]

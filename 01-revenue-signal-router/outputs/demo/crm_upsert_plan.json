@@ -1,0 +1,298 @@
+{
+  "as_of": "2026-11-23T09:00:00Z",
+  "inputs_sha256": {
+    "accounts": "a830faa7ffe176aa66a320eaaf40e0395f6b8843d97b173af0d6efac9fc4fb40",
+    "events": "262c51a2db738af3d37683d40f4857bcf33170cf525031db367921fa5a54d8f0"
+  },
+  "note": "MOCK plan. Nothing here has been written to any CRM.",
+  "ops": [
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-001",
+      "idempotency_key": "bdfd96347e85c2163ad55b1beaf4962b243cd734",
+      "op_id": "op-0001",
+      "op_key": "bdfd96347e85c2163ad55b1beaf4962b243cd7342c66ab99d8fe713440100823",
+      "payload": {
+        "account_id": "acc-001",
+        "rules_version": "rules.v2",
+        "signal_priority": "high",
+        "signal_score": 84.5
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1001",
+        "evt-1002",
+        "evt-1003",
+        "evt-1004",
+        "evt-1005",
+        "evt-1006"
+      ],
+      "type": "upsert_signal_summary"
+    },
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-001",
+      "idempotency_key": "b88f7d5fe326a2dd248e344ab64aaa38b47de20f",
+      "op_id": "op-0002",
+      "op_key": "b88f7d5fe326a2dd248e344ab64aaa38b47de20f0da8bc08887f1c916ab2ef9c",
+      "payload": {
+        "account_id": "acc-001",
+        "brief": "briefs/acc-001.md",
+        "owner_id": "rep_amara",
+        "priority": "high",
+        "subject": "[high] Signals on Northwind Freight (synthetic): review brief"
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1001",
+        "evt-1002",
+        "evt-1003",
+        "evt-1004",
+        "evt-1005",
+        "evt-1006"
+      ],
+      "type": "create_task"
+    },
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-010",
+      "idempotency_key": "d441d023e442360116439a8c3e94903287d6442d",
+      "op_id": "op-0003",
+      "op_key": "d441d023e442360116439a8c3e94903287d6442d8e8029f00713f36a3c1e5d34",
+      "payload": {
+        "account_id": "acc-010",
+        "rules_version": "rules.v2",
+        "signal_priority": "normal",
+        "signal_score": 38.3
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1801",
+        "evt-1802",
+        "evt-1803"
+      ],
+      "type": "upsert_signal_summary"
+    },
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-010",
+      "idempotency_key": "5dd7a25b9748f0c2abdef3f2c3ff070d820e1c2d",
+      "op_id": "op-0004",
+      "op_key": "5dd7a25b9748f0c2abdef3f2c3ff070d820e1c2dea2ac2904aa0a898237cb935",
+      "payload": {
+        "account_id": "acc-010",
+        "brief": "briefs/acc-010.md",
+        "owner_id": "rep_elena",
+        "priority": "normal",
+        "subject": "[normal] Signals on Hartfield Analytics (synthetic): review brief"
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1801",
+        "evt-1802",
+        "evt-1803"
+      ],
+      "type": "create_task"
+    },
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-008",
+      "idempotency_key": "ace803c463ca39e38bdef1551bff7c12d5dfa57c",
+      "op_id": "op-0005",
+      "op_key": "ace803c463ca39e38bdef1551bff7c12d5dfa57cca40f381049eb400282285db",
+      "payload": {
+        "account_id": "acc-008",
+        "rules_version": "rules.v2",
+        "signal_priority": "normal",
+        "signal_score": 31.7
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1601",
+        "evt-1602"
+      ],
+      "type": "upsert_signal_summary"
+    },
+    {
+      "approval_reasons": [],
+      "group": "acct:acc-008",
+      "idempotency_key": "d27994f7df935c14b3c559e23de0d23f4ff2fae9",
+      "op_id": "op-0006",
+      "op_key": "d27994f7df935c14b3c559e23de0d23f4ff2fae9aa7337e1e6eaa204d82d996e",
+      "payload": {
+        "account_id": "acc-008",
+        "brief": "briefs/acc-008.md",
+        "owner_id": "rep_chloe",
+        "priority": "normal",
+        "subject": "[normal] Signals on Fairhaven Insurance (synthetic): review brief"
+      },
+      "requires_approval": false,
+      "source_event_ids": [
+        "evt-1601",
+        "evt-1602"
+      ],
+      "type": "create_task"
+    },
+    {
+      "approval_reasons": [
+        "owner change (inherit_parent_owner)"
+      ],
+      "group": "acct:acc-002",
+      "idempotency_key": "3069554e7a650065e3b9578b49c935c1d9a2843d",
+      "op_id": "op-0007",
+      "op_key": "3069554e7a650065e3b9578b49c935c1d9a2843d2639c776220990493a9e1097",
+      "payload": {
+        "account_id": "acc-002",
+        "owner_id": "rep_amara",
+        "previous_owner_id": null,
+        "reason": "inherit_parent_owner"
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1101",
+        "evt-1102",
+        "evt-1103"
+      ],
+      "type": "update_owner"
+    },
+    {
+      "approval_reasons": [
+        "owner change (inherit_parent_owner)"
+      ],
+      "group": "acct:acc-002",
+      "idempotency_key": "38eb92be0155b673e0d71a72a3261b3442297fb4",
+      "op_id": "op-0008",
+      "op_key": "38eb92be0155b673e0d71a72a3261b3442297fb4de53c918301018a225ae1814",
+      "payload": {
+        "account_id": "acc-002",
+        "rules_version": "rules.v2",
+        "signal_priority": "normal",
+        "signal_score": 30.3
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1101",
+        "evt-1102",
+        "evt-1103"
+      ],
+      "type": "upsert_signal_summary"
+    },
+    {
+      "approval_reasons": [
+        "owner change (inherit_parent_owner)"
+      ],
+      "group": "acct:acc-002",
+      "idempotency_key": "80ed09bf56cdb4cd58eecd55109ea28eba43a002",
+      "op_id": "op-0009",
+      "op_key": "80ed09bf56cdb4cd58eecd55109ea28eba43a00227c74b452fd411b0f1df080a",
+      "payload": {
+        "account_id": "acc-002",
+        "brief": "briefs/acc-002.md",
+        "owner_id": "rep_amara",
+        "priority": "normal",
+        "subject": "[normal] Signals on Northwind Freight GmbH (synthetic): review brief"
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1101",
+        "evt-1102",
+        "evt-1103"
+      ],
+      "type": "create_task"
+    },
+    {
+      "approval_reasons": [
+        "owner change (territory_rule_5)"
+      ],
+      "group": "acct:acc-007",
+      "idempotency_key": "ba475ff57461181635b885623b9cc97af95033c0",
+      "op_id": "op-0010",
+      "op_key": "ba475ff57461181635b885623b9cc97af95033c08a4d6c5c7ef4db6215413dab",
+      "payload": {
+        "account_id": "acc-007",
+        "owner_id": "rep_elena",
+        "previous_owner_id": null,
+        "reason": "territory_rule_5"
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1501",
+        "evt-1502",
+        "evt-1503"
+      ],
+      "type": "update_owner"
+    },
+    {
+      "approval_reasons": [
+        "owner change (territory_rule_5)"
+      ],
+      "group": "acct:acc-007",
+      "idempotency_key": "8877ac46f369ce0c6fad963e0014e97a2bef3b6d",
+      "op_id": "op-0011",
+      "op_key": "8877ac46f369ce0c6fad963e0014e97a2bef3b6df2c48aa28ec9335e57789255",
+      "payload": {
+        "account_id": "acc-007",
+        "rules_version": "rules.v2",
+        "signal_priority": "normal",
+        "signal_score": 27.6
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1501",
+        "evt-1502",
+        "evt-1503"
+      ],
+      "type": "upsert_signal_summary"
+    },
+    {
+      "approval_reasons": [
+        "owner change (territory_rule_5)"
+      ],
+      "group": "acct:acc-007",
+      "idempotency_key": "c8c6d96b33d3480206602605068b33a41828d708",
+      "op_id": "op-0012",
+      "op_key": "c8c6d96b33d3480206602605068b33a41828d708ffa09c5467b876c30a1f2c6f",
+      "payload": {
+        "account_id": "acc-007",
+        "brief": "briefs/acc-007.md",
+        "owner_id": "rep_elena",
+        "priority": "normal",
+        "subject": "[normal] Signals on Elmstead Foods (synthetic): review brief"
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1501",
+        "evt-1502",
+        "evt-1503"
+      ],
+      "type": "create_task"
+    },
+    {
+      "approval_reasons": [
+        "new account create"
+      ],
+      "group": "new:quillstack.example",
+      "idempotency_key": "af676b42f109417135d74340b30e2d2001d45dd4",
+      "op_id": "op-0013",
+      "op_key": "af676b42f109417135d74340b30e2d2001d45dd44b5ea5859aadbb97b5507eb5",
+      "payload": {
+        "domain": "quillstack.example",
+        "owner_id": null,
+        "proposed_account_key": "quillstack.example",
+        "rules_version": "rules.v2",
+        "signal_score": 26.5
+      },
+      "requires_approval": true,
+      "source_event_ids": [
+        "evt-1901",
+        "evt-1902",
+        "evt-1903"
+      ],
+      "type": "create_account"
+    }
+  ],
+  "owners_version": "owners.v1",
+  "plan_version": "plan.v1",
+  "rules_version": "rules.v2",
+  "run_id": "run-2a2cd2a76b7f"
+}

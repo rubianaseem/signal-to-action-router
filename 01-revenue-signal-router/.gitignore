@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+outputs/run/
+outputs/eval_runs/
+*.tmp
+.DS_Store
