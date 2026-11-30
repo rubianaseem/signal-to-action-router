@@ -1,0 +1,8 @@
+{
+  "_comment": "SYNTHETIC. Account query response shape. NumberOfEmployees is a number in Salesforce; null when unknown.",
+  "totalSize": 2, "done": true,
+  "records": [
+    {"attributes": {"type": "Account", "url": "/services/data/v62.0/sobjects/Account/001Sy0000000001AAA"}, "Id": "001Sy0000000001AAA", "Website": "https://www.synco1.example/", "NumberOfEmployees": 18000, "LastModifiedDate": "2026-10-03T09:00:00.000+0000"},
+    {"attributes": {"type": "Account", "url": "/services/data/v62.0/sobjects/Account/001Sy0000000002AAA"}, "Id": "001Sy0000000002AAA", "Website": "synco2.example", "NumberOfEmployees": null, "LastModifiedDate": "2026-10-04T09:00:00.000+0000"}
+  ]
+}

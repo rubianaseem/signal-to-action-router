@@ -1,0 +1,22 @@
+# Slice 3 policy. Changing any value changes the change-set hash, so it is reviewed like any other edit.
+windows:
+  min_days: 14              # no segment window shorter than slice 2's fixed window
+  horizon_days: 126         # longest window considered; the mature cohort is rows routed at least this long before as_of
+  capture_target: 0.85      # smallest weekly window that captures this share of what the horizon captures
+  min_opps: 40              # fewer opportunities than this in a segment's mature cohort -> no data-driven window
+joint:
+  lambda_grid: [0.3, 1.0, 3.0, 10.0]   # ridge penalty chosen by weighted log-loss on a dev cut inside train
+  dev_cut: "2026-06-08"     # fit on rows routed before this date, validate on train rows after it
+  z: 1.96
+  change_z: 1.28
+reweight:
+  min_rows_with: 60
+  vif_hold: 10.0
+  shrink: 0.5
+  max_relative_step: 0.4
+  max_changes: 6
+gate:
+  require_auc_gain_positive: true
+  ci_floor: -0.005          # lower end of the paired bootstrap interval of AUC gain vs rules.v2 must be above this
+notes:
+  route_disagreement_to_review: true   # model and rules disagree (both confident) -> unclear + review queue

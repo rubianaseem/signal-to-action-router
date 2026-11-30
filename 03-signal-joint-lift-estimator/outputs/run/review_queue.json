@@ -1,0 +1,126 @@
+[
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 24,
+      "weight": 24
+    },
+    "old": {
+      "cap": 18,
+      "weight": 18
+    },
+    "signal": "budget_confirmed"
+  },
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 4,
+      "weight": 2
+    },
+    "old": {
+      "cap": 6,
+      "weight": 3
+    },
+    "signal": "docs_visit"
+  },
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 20,
+      "weight": 20
+    },
+    "old": {
+      "cap": 15,
+      "weight": 15
+    },
+    "signal": "evaluating_alternatives"
+  },
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 18,
+      "weight": 9
+    },
+    "old": {
+      "cap": 28,
+      "weight": 14
+    },
+    "signal": "pricing_page_visit"
+  },
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 20,
+      "weight": 10
+    },
+    "old": {
+      "cap": 30,
+      "weight": 15
+    },
+    "signal": "product_signup"
+  },
+  {
+    "kind": "weight_change",
+    "new": {
+      "cap": 28,
+      "weight": 28
+    },
+    "old": {
+      "cap": 25,
+      "weight": 25
+    },
+    "signal": "seat_limit_reached"
+  },
+  {
+    "decision": "data_driven",
+    "kind": "window_change",
+    "new_days": 14,
+    "old_days": 14,
+    "segment": "SMB"
+  },
+  {
+    "decision": "data_driven",
+    "kind": "window_change",
+    "new_days": 28,
+    "old_days": 14,
+    "segment": "MID"
+  },
+  {
+    "decision": "data_driven",
+    "kind": "window_change",
+    "new_days": 49,
+    "old_days": 14,
+    "segment": "ENT"
+  },
+  {
+    "decision": "unknown_segment_uses_longest",
+    "kind": "window_change",
+    "new_days": 49,
+    "old_days": 14,
+    "segment": "UNKNOWN"
+  },
+  {
+    "beta": -0.2368,
+    "decision": "deferred_max_changes",
+    "kind": "evidence_note",
+    "signal": "blog_visit"
+  },
+  {
+    "beta": 0.2555,
+    "decision": "deferred_max_changes",
+    "kind": "evidence_note",
+    "signal": "crm_email_reply"
+  },
+  {
+    "accounts": 408,
+    "issue": "employee count unparseable or straddles a segment boundary",
+    "kind": "data_fix",
+    "sample_account_ids": [
+      "acc-0002",
+      "acc-0057",
+      "acc-0071",
+      "acc-0080",
+      "acc-0084"
+    ]
+  }
+]

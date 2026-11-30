@@ -1,0 +1,16 @@
+{
+  "by_code": {
+    "contacted_no_reply": 37,
+    "deferred": 70,
+    "meeting_booked": 35,
+    "not_actioned": 217,
+    "not_interested": 28,
+    "unclear": 146,
+    "wrong_contact": 52
+  },
+  "by_source": {
+    "rules_v2": 585
+  },
+  "notes_seen": 585,
+  "review": 0
+}

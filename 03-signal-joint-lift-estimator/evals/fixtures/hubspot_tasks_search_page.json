@@ -1,0 +1,9 @@
+{
+  "_comment": "SYNTHETIC. Hand-written in the documented shape of POST /crm/v3/objects/tasks/search (results, total, paging.next.after). Not captured from a live portal.",
+  "total": 5,
+  "results": [
+    {"id": "70000001", "properties": {"hs_object_id": "70000001", "hs_task_status": "COMPLETED", "hs_timestamp": "2026-11-02T10:15:00Z", "hs_task_body": "", "hs_lastmodifieddate": "2026-11-02T10:20:00Z", "hubspot_owner_id": "own-3", "signal_action_id": "a-000412"}, "createdAt": "2026-11-02T10:15:00Z", "updatedAt": "2026-11-02T10:20:00Z", "archived": false},
+    {"id": "70000002", "properties": {"hs_object_id": "70000002", "hs_task_status": "Done", "hs_timestamp": "2026-11-02T11:00:00Z", "hs_task_body": "called, booked", "hs_lastmodifieddate": "2026-11-02T11:02:00Z", "hubspot_owner_id": "own-1", "signal_action_id": ""}, "createdAt": "2026-11-02T11:00:00Z", "updatedAt": "2026-11-02T11:02:00Z", "archived": false}
+  ],
+  "paging": {"next": {"after": "2"}}
+}

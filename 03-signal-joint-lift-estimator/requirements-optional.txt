@@ -1,0 +1,2 @@
+# Only if you set ANTHROPIC_API_KEY and want the optional model path for note classification.
+anthropic>=0.40

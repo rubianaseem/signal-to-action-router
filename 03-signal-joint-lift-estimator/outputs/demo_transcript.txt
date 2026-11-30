@@ -1,0 +1,50 @@
+signal-joint-lift-estimator demo. SYNTHETIC DATA. No CRM is written to.
+
+$ python agent.py segments    # segments from messy employee counts
+acc-s01    employees='85'           -> SMB     bounds=(85, 85)
+acc-s02    employees='1,250'        -> MID     bounds=(1250, 1250)
+acc-s03    employees='5000+'        -> ENT     bounds=(5000, 1000000000)
+acc-s04    employees='201-500'      -> MID     bounds=(201, 500)
+acc-s05    employees='1001-5000'    -> UNKNOWN bounds=(1001, 5000)
+acc-s06    employees=''             -> UNKNOWN bounds=None
+acc-s07    employees='approx 190'   -> SMB     bounds=(190, 190)
+acc-s08    employees='n/a'          -> UNKNOWN bounds=None
+acc-s09    employees='18000'        -> ENT     bounds=(18000, 18000)
+
+$ python agent.py notes    # notes v2 on edge-case notes (offline rules path)
+n01   contacted_no_reply  source=rules_v2    quote="LM twice, no callback yet"
+n02   meeting_booked      source=rules_v2    quote="she rang back and we have a call on Thursday"
+n03   not_interested      source=rules_v2    quote="they cancelled, going with a competitor"
+n04   contacted_no_reply  source=rules_v2    quote="Two emails and a call, heard nothing"
+n05   wrong_contact       source=rules_v2    quote="She moved on in October, new owner unknown"
+n06   deferred            source=rules_v2    quote="Freeze on new tools until April, reconnect"
+n07   not_actioned        source=rules_v2    quote="Didn't touch it, OOO most of the week"
+n08   unclear             source=rules_v2  
+n09   unclear             source=quarantine  REVIEW
+
+$ python agent.py run --now 2026-11-30T18:00:00Z    # joint fit + per-segment windows + held-out gate
+run run-fc3eee7cf36e  gate=PASSED  weights_changed=6  windows={'SMB': 14, 'MID': 28, 'ENT': 49, 'UNKNOWN': 49}  review_items=13
+model: none (deterministic rules)
+change set: outputs/run/change_set.json  sha256=fc3eee7cf36ef36e819156dc1958b3a9bbc2adccb73c82f1502bbf1b327ff9fb
+next: python agent.py show
+weights: budget_confirmed 18->24, docs_visit 3->2, evaluating_alternatives 15->20, pricing_page_visit 14->9, product_signup 15->10, seat_limit_reached 25->28
+
+$ python agent.py approve --approver grok-bot --sha256 fc3eee7cf36ef36e819156dc1958b3a9bbc2adccb73c82f1502bbf1b327ff9fb --now 2026-11-30T18:00:00Z    # an agent identity tries to approve
+REFUSED: 'grok-bot' looks like an agent or service identity; approval needs a named human
+
+$ python agent.py approve --approver demo.reviewer --sha256 fc3eee7cf36ef36e819156dc1958b3a9bbc2adccb73c82f1502bbf1b327ff9fb --now 2026-11-30T18:00:00Z    # a named human approves the exact hash
+approved by Demo Reviewer (synthetic human, for the sample run) until 2026-12-02T18:00:00Z
+
+$ python agent.py release --now 2026-11-30T19:00:00Z    # release writes local files only
+released outputs/run/released/rules.v4.yaml (local file; nothing was written to any CRM)
+released outputs/run/released/windows.v1.yaml (local file; nothing was written to any CRM)
+
+$ python agent.py verify-audit    # audit chain
+audit.jsonl True ok (2 records)
+approvals.jsonl True ok (1 records)
+
+$ python agent.py sync --flavour hubspot --cap 60    # read-only connector contract, HubSpot shapes, 2 x 429, low cap to force slicing
+hubspot: 897 tasks (897 in range at source) in 21 pages, 61 companies; 429s honoured=2, slice splits=12, simulated wait 26.0s; activity rows=893, dead letters=5 (company_domain_unresolved, missing_required_field, unknown_status:Done-ish, unknown_status:completed); writes received by server=0; over-rate calls=0
+
+$ python agent.py sync --flavour salesforce    # same contract, Salesforce shapes
+salesforce: 897 tasks (897 in range at source) in 9 pages, 61 companies; 429s honoured=2, slice splits=0, simulated wait 8.0s; activity rows=893, dead letters=5 (company_domain_unresolved, missing_required_field, unknown_status:Done-ish, unknown_status:completed); writes received by server=0; over-rate calls=0
