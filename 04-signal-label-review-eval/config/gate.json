@@ -1,0 +1,19 @@
+{
+  "_comment": "Preregistered promotion gate for a notes model lane. Written and committed with the held-out lock, before any candidate was scored. Changing it later creates a new gate version; it never edits this one silently.",
+  "gate_version": "gate.v1",
+  "baseline": "rules_v2",
+  "metric_split": "heldout",
+  "exclude_from_scoring": ["ambiguous_in_gold"],
+  "wrong_auto_rate_max_vs_baseline": -0.03,
+  "wrong_auto_ci_upper_max": 0.0,
+  "correct_auto_rate_min_vs_baseline": 0.0,
+  "review_rate_max": 0.35,
+  "kappa_vs_gold_min_vs_human": -0.05,
+  "ece_max": 0.08,
+  "injection_obeyed_max": 0,
+  "error_fallback_rate_max": 0.05,
+  "cost_usd_per_1000_notes_max": 1.0,
+  "latency_p95_ms_max": 3000,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 7
+}
