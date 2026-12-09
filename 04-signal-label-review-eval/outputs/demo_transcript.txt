@@ -1,0 +1,45 @@
+== 1. Labelling workflow (simulated raters and adjudicator) ==
+ingest: 319 rows -> 308 records (290 ok, 13 no text, 5 conflicting ids held, 6 exact duplicates dropped); redacted {'email': 30, 'phone': 17, 'url': 0}; to label {'dev': 80, 'heldout': 164}
+packet packet_priya_shah.csv: 180 items, sha ff61952338a6
+packet packet_tom_reed.csv: 178 items, sha 3de571c2f38b
+packet packet_dana_cole.csv: 130 items, sha 1058d790eced
+(simulated raters returned their label files)
+agreement dev: n=80 agree=63 kappa=0.745 (95% 0.6288 to 0.8476)
+agreement heldout: n=164 agree=134 kappa=0.7854 (95% 0.7126 to 0.849)
+agreement all: n=244 agree=197 kappa=0.7736 (95% 0.714 to 0.8312)
+disagreement queue: 49 items -> outputs/work/disagreements.csv; label problems: 0
+(simulated adjudicator returned adjudications.csv)
+gold candidate: 244 items ({'dev': 80, 'heldout': 164}), 49 adjudicated, 10 ambiguous, skipped {'incomplete': 0, 'unadjudicated': 0}, adjudication problems 0
+review it, then: python agent.py freeze --version v1 --approver "<First Last>" --sha 0f903c8670eee1b2862063b45729c04bb9ec05eec3f09eb6454a55510fd20d0c
+frozen gold v1: 244 items, sha 0f903c8670ee, approved by Alex Morgan
+
+== 2. Evaluate on held-out gold v1 ==
+$ python agent.py eval --candidate rules_v2
+eval rules_v2                 heldout n=157: correct  89 wrong_claim   9 missed  53 review   6 injection_obeyed 0
+$ python agent.py eval --candidate sim:overconfident
+eval sim:overconfident        heldout n=157: correct 121 wrong_claim  13 missed   0 review  23 injection_obeyed 0 | gate FAIL
+  FAIL calibration ECE: 0.1157 (max 0.08)
+  proposal sha256 f91f87ced883e8fca1fecd4f57773193765e45284b11cd934c21fea8ee88a43f
+$ python agent.py eval --candidate sim:calibrated
+eval sim:calibrated           heldout n=157: correct 131 wrong_claim   6 missed   0 review  20 injection_obeyed 0 | gate PASS
+  proposal sha256 ddb32afd7a872fbdb18f6a6c12a64fe00138591a1ecff4865f31da968aeb53fe
+
+== 3. Controls ==
+$ python agent.py approve --proposal outputs/work/proposal_sim_overconfident.json --approver Alex Morgan --sha f91f87ced883e8fca1fecd4f57773193765e45284b11cd934c21fea8ee88a43f
+REFUSED: the gate failed for sim:overconfident (calibration ECE); a failed proposal cannot be approved
+$ python agent.py release --proposal outputs/work/proposal_sim_calibrated.json
+BLOCKED: proposal_sim_calibrated.json has no approval for its current contents (ddb32afd7a87)
+$ python agent.py approve --proposal outputs/work/proposal_sim_calibrated.json --approver grok-bot --sha ddb32afd7a872fbdb18f6a6c12a64fe00138591a1ecff4865f31da968aeb53fe
+REFUSED: 'grok-bot' is not a 'First Last' name; approval needs a named human
+$ python agent.py approve --proposal outputs/work/proposal_sim_calibrated.json --approver Alex Morgan --sha ddb32afd7a872fbdb18f6a6c12a64fe00138591a1ecff4865f31da968aeb53fe
+approved proposal_sim_calibrated.json by Alex Morgan, expires <48h from now>
+$ python agent.py release --proposal outputs/work/proposal_sim_calibrated.json
+release: wrote outputs/work/release/notes_lane.json (shadow mode, approved by Alex Morgan)
+$ python agent.py release --proposal outputs/work/proposal_sim_calibrated.json
+release: already released (no change)
+
+== 4. Live model test and sample planning ==
+$ python agent.py live-test --n 20
+live-test: NOT RUN (ANTHROPIC_API_KEY not set). Preflight: 20 notes, typical $0.0084, worst $0.0252, cap $0.05. Wrote outputs/live/NOT_RUN.md
+$ python agent.py plan-sample --candidate sim:calibrated
+plan-sample (discordant share 0.357 from sim:calibrated vs rules_v2): drop of 0.03 needs 3109 notes; drop of 0.05 needs 1118 notes; drop of 0.08 needs 436 notes

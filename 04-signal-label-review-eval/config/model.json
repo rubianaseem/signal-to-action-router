@@ -1,0 +1,19 @@
+{
+  "_comment": "Prices in USD per million tokens, read from https://platform.claude.com/docs/en/about-claude/pricing on 9 Dec 2026. Check before relying on them.",
+  "default_model": "claude-haiku-4-5",
+  "pricing": {
+    "claude-haiku-4-5": {"input": 1.0, "output": 5.0},
+    "claude-sonnet-4-5": {"input": 3.0, "output": 15.0}
+  },
+  "sim_pricing_as": "claude-haiku-4-5",
+  "eval_max_usd": 1.0,
+  "live_test_max_usd": 0.05,
+  "live_test_max_notes": 40,
+  "rpm": 50,
+  "attempts": 3,
+  "base_delay_s": 1.0,
+  "est_input_tokens": 220,
+  "est_output_tokens": 40,
+  "threshold_grid": [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9],
+  "threshold_objective": "maximise correct_auto - 2 * wrong_auto on dev"
+}

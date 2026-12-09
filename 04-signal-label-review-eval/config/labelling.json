@@ -1,0 +1,17 @@
+{
+  "raters": [
+    {"name": "Priya Shah", "role": "RevOps analyst (synthetic person)"},
+    {"name": "Tom Reed", "role": "Sales manager (synthetic person)"},
+    {"name": "Dana Cole", "role": "SDR who also rates; never gets her own notes (synthetic person)"}
+  ],
+  "raters_per_item": 2,
+  "dev_sample_size": 80,
+  "kappa_min_to_freeze": 0.6,
+  "picklist_map": {
+    "meeting booked": "meeting_booked", "meeting_booked": "meeting_booked", "mtg booked": "meeting_booked",
+    "no answer": "contacted_no_reply", "left voicemail": "contacted_no_reply", "no_reply": "contacted_no_reply",
+    "not interested": "not_interested", "wrong contact": "wrong_contact", "bad data": "wrong_contact",
+    "follow up later": "deferred", "nurture": "deferred", "not worked": "not_actioned"
+  },
+  "blank_notes": ["", "-", "--", ".", "n a"]
+}
