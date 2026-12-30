@@ -8,7 +8,7 @@ Status: implemented and tested locally on synthetic data (slice 1 of my GTM Engi
 
 ## The problem
 
-Product, web, intent and CRM signals land in different tools. Reps get a flood of alerts or none, and nobody can say why an account was routed or a signal ignored. I have built product activation and signal-triggered routing agents in production, including at Six & Flow. This version explains every decision, can be replayed and is measured against a baseline.
+Product, web, intent and CRM signals land in different tools. Reps get a flood of alerts or none, and nobody can say why an account was routed or a signal ignored. I have built product activation and signal-triggered routing agents in production. This version explains every decision, can be replayed and is measured against a baseline.
 
 Ownership is where routing quietly breaks, and the platforms document it:
 
