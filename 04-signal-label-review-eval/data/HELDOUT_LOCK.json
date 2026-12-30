@@ -1,0 +1,11 @@
+{
+  "files": {
+    "feedback_export.csv": "422113c47df5b5d68f3b9de6ceeff499a2faa71a0c9cb3ae40a2e1d09f128b5e",
+    "heldout_accounts.txt": "5323d963c7e24e428e6aa75b42321b0c71b7317b8515dbc01affe217527eaf9e",
+    "sim_truth.csv": "75a99372ab01a2a331cecb603f79e8c37c6154500bdc1df71b0ffec102f77db9"
+  },
+  "heldout_companies": 35,
+  "note": "Written by evals/world_v4.py and committed before any lre/ code, labelling packets, prompts or gate thresholds were run against it. Same author as everything else here, so not blind.",
+  "rows": 319,
+  "seed": 20261209
+}
