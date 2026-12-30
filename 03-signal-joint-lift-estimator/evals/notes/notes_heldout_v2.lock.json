@@ -1,0 +1,7 @@
+{
+  "file": "evals/notes/notes_heldout_v2.jsonl",
+  "sha256": "96767e6584358e5fd49f2aa611fd7d2df299d9ad394525c9757c045f6666e66b",
+  "n": 40,
+  "locked_at": "2026-11-30T17:37:43Z",
+  "note": "Written and hashed before jle/notes_v2.py or the dev note set existed. Same author as the classifier, so not blind."
+}

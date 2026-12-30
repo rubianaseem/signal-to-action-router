@@ -1,0 +1,8 @@
+# attribution windows v1 CANDIDATE (days). Not live. Released only after named human approval.
+# Synthetic-data run: do not copy these numbers to a real portal.
+version: windows.v1
+windows:
+  SMB: 14
+  MID: 28
+  ENT: 49
+  UNKNOWN: 49

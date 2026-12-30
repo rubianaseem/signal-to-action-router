@@ -1,0 +1,10 @@
+account_id,domain,employees,note_for_reader
+acc-s01,northwind-ops.example,85,plain number -> SMB
+acc-s02,bluefin-logistics.example,"1,250",thousands separator -> MID
+acc-s03,kestrel-health.example,5000+,open-ended band -> ENT
+acc-s04,larch-analytics.example,201-500,band inside one segment -> MID
+acc-s05,ordo-retail.example,1001-5000,band straddles the 2000 boundary -> UNKNOWN (not guessed)
+acc-s06,pallas-fin.example,,blank -> UNKNOWN
+acc-s07,quill-media.example,approx 190,approximate value -> SMB
+acc-s08,rowan-energy.example,n/a,placeholder -> UNKNOWN
+acc-s09,sable-security.example,18000,large -> ENT

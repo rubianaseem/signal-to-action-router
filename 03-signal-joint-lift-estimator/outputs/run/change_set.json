@@ -1,0 +1,567 @@
+{
+  "as_of": "2026-11-30T23:59:00Z",
+  "backtest_heldout": {
+    "rules.v2": {
+      "auc": 0.7949,
+      "capture_top30": 0.6825,
+      "route_precision": 0.2126,
+      "route_recall": 0.8537,
+      "routed_share": 0.4757
+    },
+    "rules.v4 (this change set)": {
+      "auc": 0.8216,
+      "auc_gain_ci95": [
+        0.0196,
+        0.0341
+      ],
+      "auc_gain_vs_ref": 0.0267,
+      "capture_top30": 0.7396,
+      "route_precision": 0.2375,
+      "route_recall": 0.812,
+      "routed_share": 0.405
+    },
+    "slice 2 marginal proposal (reference)": {
+      "auc": 0.7984,
+      "auc_gain_ci95": [
+        -0.0155,
+        0.0162
+      ],
+      "auc_gain_vs_ref": 0.0035,
+      "capture_top30": 0.7045,
+      "route_precision": 0.2237,
+      "route_recall": 0.8252,
+      "routed_share": 0.4369
+    }
+  },
+  "base_rules_sha256": "407285de59141ce5f900f8354c0703cc22987be8d724b9047714004bbaeb009e",
+  "candidate_rules_sha256": "3e60f5149d967b0e2c0629533826aac2eae1df7447bfc68726ba3e874e14c5a7",
+  "candidate_windows_sha256": "b9c219cce07e99fdf6ea691c2889b2127f01d7ff4f3d105ca3bef782ae871b43",
+  "code_sha256": {
+    "VENDORED.sha256": "7f10d51a17dfb58bfd5f9d936134ac3be4eedaddbda5e1c2f3e02d85900a917f",
+    "jle/__init__.py": "fbe69a2213ef2a642e4b446e558c9e5044c8034608124ab2d2c1c8acda80b996",
+    "jle/approval.py": "4948bbce999113fcbdce172cc8b85a0cba35b81b1cd0564db46afb924ec60d68",
+    "jle/changeset.py": "c13756e16ab8be8f86bff95eb3680e97f9a965bd4839bfb2847bd023dd8761bd",
+    "jle/connector_contract.py": "ec872f744803fac765ecc432452458843163a6f78e70e0f737e9ca48409f3b0f",
+    "jle/joint.py": "7786d344e57c6ad5192da00083524c5b23ee54511cda8ced26eb4d81b6c4261e",
+    "jle/joint_reweight.py": "257c48646e2e7f2c3d7610188374610bf7654b3dd38bd6fb4f4710d221f6ca96",
+    "jle/notes_v2.py": "b0f4c80eced0a0c4ee68d62a69b7fc42476b0c4f5fadfec65b86aef753c6cf98",
+    "jle/pipeline.py": "e4322c29cab720796a7689d8bdc041e76699a5c06303aa02dc3cf14dece5cc86",
+    "jle/segments.py": "13c297308bfde47b29ab897729194612ceeaadfedaafc2e84c7a8898cd05f022"
+  },
+  "config_sha256": {
+    "feedback.yaml": "d21ec76527722b8c30b4d728a27e1d2db8820c4dcb27c80e636e40203f2a96c2",
+    "joint.yaml": "755726b1ff3b02bda163e507ad18fdd65b80d50cac60d117613beee7aee3a7e7"
+  },
+  "evidence": {
+    "attribution_by_segment": {
+      "ENT": {
+        "linked_by_account": 193,
+        "linked_by_id": 978,
+        "negative_lag_ignored": 0,
+        "notes_classified": 56,
+        "unlinked": 45,
+        "window_days": 49
+      },
+      "MID": {
+        "linked_by_account": 311,
+        "linked_by_id": 1591,
+        "negative_lag_ignored": 0,
+        "notes_classified": 120,
+        "unlinked": 82,
+        "window_days": 28
+      },
+      "SMB": {
+        "linked_by_account": 473,
+        "linked_by_id": 2316,
+        "negative_lag_ignored": 0,
+        "notes_classified": 187,
+        "unlinked": 106,
+        "window_days": 14
+      },
+      "UNKNOWN": {
+        "linked_by_account": 91,
+        "linked_by_id": 350,
+        "negative_lag_ignored": 0,
+        "notes_classified": 25,
+        "unlinked": 22,
+        "window_days": 49
+      }
+    },
+    "eligible": 4014,
+    "excluded": {
+      "already_in_pipeline": 816,
+      "eligible": 4014,
+      "owner_changed": 250
+    },
+    "holdout_eligible": 307,
+    "train_rows": 5080,
+    "unknown_segment_accounts": 408
+  },
+  "from": {
+    "rules": "rules.v2",
+    "window_days": 14
+  },
+  "gate": {
+    "passed": true,
+    "problems": [],
+    "rule": {
+      "ci_floor": -0.005,
+      "require_auc_gain_positive": true
+    },
+    "window_changed": true
+  },
+  "heldout_sha256": {
+    "actions.csv": "0861b7430293a85065ecc64671c05742b166847e390f5955eaff819c1c8ecf88",
+    "activities.csv": "8bc559044cf8c22d02c6f3cdb519b2deff94e1fec124e217a148697eaad01615",
+    "gold.csv": "7d4c80ee51614ac230b0d0a8255737defe50e902f3e424aa619faf00bb610ee4"
+  },
+  "joint_fit": {
+    "controls": {
+      "icp_B": -0.2519,
+      "icp_C": -0.7282,
+      "intercept": -3.3399,
+      "seg_ENT": 0.5014,
+      "seg_MID": -0.0595,
+      "seg_UNKNOWN": 0.0589
+    },
+    "estimates": [
+      {
+        "beta": 0.2166,
+        "hi": 0.4176,
+        "hi_change": 0.3479,
+        "lo": 0.0156,
+        "lo_change": 0.0853,
+        "n_rows_with": 2586,
+        "se": 0.1026,
+        "signal": "pricing_page_visit",
+        "vif": 1.16
+      },
+      {
+        "beta": 0.8498,
+        "hi": 1.068,
+        "hi_change": 0.9923,
+        "lo": 0.6315,
+        "lo_change": 0.7072,
+        "n_rows_with": 711,
+        "se": 0.1114,
+        "signal": "demo_page_visit",
+        "vif": 1.12
+      },
+      {
+        "beta": -0.1273,
+        "hi": 0.0814,
+        "hi_change": 0.009,
+        "lo": -0.3359,
+        "lo_change": -0.2635,
+        "n_rows_with": 1283,
+        "se": 0.1065,
+        "signal": "docs_visit",
+        "vif": 1.21
+      },
+      {
+        "beta": -0.2368,
+        "hi": 0.1682,
+        "hi_change": 0.0277,
+        "lo": -0.6419,
+        "lo_change": -0.5014,
+        "n_rows_with": 449,
+        "se": 0.2067,
+        "signal": "blog_visit",
+        "vif": 1.32
+      },
+      {
+        "beta": 0.3036,
+        "hi": 0.4942,
+        "hi_change": 0.4281,
+        "lo": 0.1131,
+        "lo_change": 0.1792,
+        "n_rows_with": 875,
+        "se": 0.0972,
+        "signal": "product_signup",
+        "vif": 1.13
+      },
+      {
+        "beta": 0.9368,
+        "hi": 1.144,
+        "hi_change": 1.0721,
+        "lo": 0.7296,
+        "lo_change": 0.8015,
+        "n_rows_with": 835,
+        "se": 0.1057,
+        "signal": "product_usage_spike",
+        "vif": 1.11
+      },
+      {
+        "beta": 1.7627,
+        "hi": 2.1136,
+        "hi_change": 1.9919,
+        "lo": 1.4118,
+        "lo_change": 1.5336,
+        "n_rows_with": 393,
+        "se": 0.179,
+        "signal": "seat_limit_reached",
+        "vif": 1.04
+      },
+      {
+        "beta": 0.6426,
+        "hi": 0.8844,
+        "hi_change": 0.8005,
+        "lo": 0.4008,
+        "lo_change": 0.4847,
+        "n_rows_with": 915,
+        "se": 0.1234,
+        "signal": "intent_topic_surge",
+        "vif": 1.2
+      },
+      {
+        "beta": 0.2312,
+        "hi": 0.7243,
+        "hi_change": 0.5532,
+        "lo": -0.2618,
+        "lo_change": -0.0907,
+        "n_rows_with": 322,
+        "se": 0.2516,
+        "signal": "webinar_attended",
+        "vif": 1.29
+      },
+      {
+        "beta": 1.3066,
+        "hi": 1.7016,
+        "hi_change": 1.5645,
+        "lo": 0.9116,
+        "lo_change": 1.0487,
+        "n_rows_with": 425,
+        "se": 0.2015,
+        "signal": "crm_meeting_booked",
+        "vif": 1.15
+      },
+      {
+        "beta": 0.2555,
+        "hi": 0.5483,
+        "hi_change": 0.4467,
+        "lo": -0.0372,
+        "lo_change": 0.0643,
+        "n_rows_with": 635,
+        "se": 0.1494,
+        "signal": "crm_email_reply",
+        "vif": 1.21
+      },
+      {
+        "beta": 0.4246,
+        "hi": 1.1817,
+        "hi_change": 0.919,
+        "lo": -0.3325,
+        "lo_change": -0.0699,
+        "n_rows_with": 203,
+        "se": 0.3863,
+        "signal": "hiring_gtm_ops",
+        "vif": 1.19
+      },
+      {
+        "beta": 1.4367,
+        "hi": 1.8521,
+        "hi_change": 1.708,
+        "lo": 1.0213,
+        "lo_change": 1.1654,
+        "n_rows_with": 427,
+        "se": 0.2119,
+        "signal": "evaluating_alternatives",
+        "vif": 1.1
+      },
+      {
+        "beta": 1.7199,
+        "hi": 2.1121,
+        "hi_change": 1.976,
+        "lo": 1.3277,
+        "lo_change": 1.4638,
+        "n_rows_with": 730,
+        "se": 0.2001,
+        "signal": "budget_confirmed",
+        "vif": 1.13
+      }
+    ],
+    "lambda": 3.0,
+    "lambda_dev_scores": [
+      {
+        "dev_logloss": 0.293074,
+        "lambda": 0.3
+      },
+      {
+        "dev_logloss": 0.292696,
+        "lambda": 1.0
+      },
+      {
+        "dev_logloss": 0.292554,
+        "lambda": 3.0
+      },
+      {
+        "dev_logloss": 0.295907,
+        "lambda": 10.0
+      }
+    ],
+    "rows": 3707
+  },
+  "limitations": [
+    "synthetic and author-written data, including the world that produces outcomes",
+    "the held-out gate uses this run's own window labels; the evaluation harness also scores against simulator truth",
+    "joint model is linear in capped units: no interactions, recency decay not re-tuned",
+    "longer windows leave more recent rows unobserved (window_open) and can admit coincidental late opportunities",
+    "rep action (acted) inside attribution still uses slice 2's classifier; notes v2 feeds the rep-action report and review queue"
+  ],
+  "rules_decisions": [
+    {
+      "beta": 0.2166,
+      "decision": "reweight",
+      "implied_beta": 0.7933,
+      "new_weight": 9,
+      "old_weight": 14,
+      "signal": "pricing_page_visit",
+      "standardised_gap": 5.62
+    },
+    {
+      "beta": 0.8498,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 0.9067,
+      "signal": "demo_page_visit"
+    },
+    {
+      "beta": -0.1273,
+      "decision": "reweight",
+      "implied_beta": 0.17,
+      "new_weight": 2,
+      "old_weight": 3,
+      "signal": "docs_visit",
+      "standardised_gap": 2.79
+    },
+    {
+      "beta": -0.2368,
+      "decision": "deferred_max_changes",
+      "signal": "blog_visit"
+    },
+    {
+      "beta": 0.3036,
+      "decision": "reweight",
+      "implied_beta": 0.85,
+      "new_weight": 10,
+      "old_weight": 15,
+      "signal": "product_signup",
+      "standardised_gap": 5.62
+    },
+    {
+      "beta": 0.9368,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 1.02,
+      "signal": "product_usage_spike"
+    },
+    {
+      "beta": 1.7627,
+      "decision": "reweight",
+      "implied_beta": 1.4167,
+      "new_weight": 28,
+      "old_weight": 25,
+      "signal": "seat_limit_reached",
+      "standardised_gap": 1.93
+    },
+    {
+      "beta": 0.6426,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 0.5667,
+      "signal": "intent_topic_surge"
+    },
+    {
+      "beta": 0.2312,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 0.34,
+      "signal": "webinar_attended"
+    },
+    {
+      "beta": 1.3066,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 1.2467,
+      "signal": "crm_meeting_booked"
+    },
+    {
+      "beta": 0.2555,
+      "decision": "deferred_max_changes",
+      "signal": "crm_email_reply"
+    },
+    {
+      "beta": 0.4246,
+      "decision": "unchanged_within_noise",
+      "implied_beta": 0.5667,
+      "signal": "hiring_gtm_ops"
+    },
+    {
+      "beta": 1.4367,
+      "decision": "reweight",
+      "implied_beta": 0.85,
+      "new_weight": 20,
+      "old_weight": 15,
+      "signal": "evaluating_alternatives",
+      "standardised_gap": 2.77
+    },
+    {
+      "beta": 1.7199,
+      "decision": "reweight",
+      "implied_beta": 1.02,
+      "new_weight": 24,
+      "old_weight": 18,
+      "signal": "budget_confirmed",
+      "standardised_gap": 3.5
+    }
+  ],
+  "rules_diff": [
+    {
+      "new": {
+        "cap": 24,
+        "weight": 24
+      },
+      "old": {
+        "cap": 18,
+        "weight": 18
+      },
+      "signal": "budget_confirmed"
+    },
+    {
+      "new": {
+        "cap": 4,
+        "weight": 2
+      },
+      "old": {
+        "cap": 6,
+        "weight": 3
+      },
+      "signal": "docs_visit"
+    },
+    {
+      "new": {
+        "cap": 20,
+        "weight": 20
+      },
+      "old": {
+        "cap": 15,
+        "weight": 15
+      },
+      "signal": "evaluating_alternatives"
+    },
+    {
+      "new": {
+        "cap": 18,
+        "weight": 9
+      },
+      "old": {
+        "cap": 28,
+        "weight": 14
+      },
+      "signal": "pricing_page_visit"
+    },
+    {
+      "new": {
+        "cap": 20,
+        "weight": 10
+      },
+      "old": {
+        "cap": 30,
+        "weight": 15
+      },
+      "signal": "product_signup"
+    },
+    {
+      "new": {
+        "cap": 28,
+        "weight": 28
+      },
+      "old": {
+        "cap": 25,
+        "weight": 25
+      },
+      "signal": "seat_limit_reached"
+    }
+  ],
+  "to": {
+    "rules": "rules.v4",
+    "windows": "windows.v1"
+  },
+  "windows": {
+    "ENT": {
+      "capture": {
+        "105": 0.9904,
+        "112": 0.9952,
+        "119": 1.0,
+        "14": 0.3014,
+        "21": 0.5072,
+        "28": 0.5933,
+        "35": 0.7129,
+        "42": 0.7943,
+        "49": 0.8804,
+        "56": 0.9043,
+        "63": 0.933,
+        "70": 0.9665,
+        "77": 0.9856,
+        "84": 0.9856,
+        "91": 0.9856,
+        "98": 0.9856
+      },
+      "decision": "data_driven",
+      "mature_rows": 628,
+      "opps_at_horizon": 209,
+      "segment": "ENT",
+      "window_days": 49
+    },
+    "MID": {
+      "capture": {
+        "105": 1.0,
+        "112": 1.0,
+        "119": 1.0,
+        "14": 0.6543,
+        "21": 0.7942,
+        "28": 0.8519,
+        "35": 0.8889,
+        "42": 0.9424,
+        "49": 0.9506,
+        "56": 0.9753,
+        "63": 0.9877,
+        "70": 0.9877,
+        "77": 0.9918,
+        "84": 0.9959,
+        "91": 0.9959,
+        "98": 0.9959
+      },
+      "decision": "data_driven",
+      "mature_rows": 1038,
+      "opps_at_horizon": 243,
+      "segment": "MID",
+      "window_days": 28
+    },
+    "SMB": {
+      "capture": {
+        "105": 1.0,
+        "112": 1.0,
+        "119": 1.0,
+        "14": 0.9011,
+        "21": 0.9615,
+        "28": 0.9835,
+        "35": 0.9863,
+        "42": 0.989,
+        "49": 0.989,
+        "56": 0.989,
+        "63": 0.9918,
+        "70": 0.9945,
+        "77": 1.0,
+        "84": 1.0,
+        "91": 1.0,
+        "98": 1.0
+      },
+      "decision": "data_driven",
+      "mature_rows": 1563,
+      "opps_at_horizon": 364,
+      "segment": "SMB",
+      "window_days": 14
+    },
+    "UNKNOWN": {
+      "decision": "unknown_segment_uses_longest",
+      "segment": "UNKNOWN",
+      "window_days": 49
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "accounts_sha256": "0da5d64cfa374b6f382a1849d25235c1a4a13582ad42a6c9cb77fb3f7b0d6b86",
+  "counts": {
+    "heldout": 2531,
+    "train": 5080
+  },
+  "fixtures_version": "v3",
+  "heldout_sha256": {
+    "actions.csv": "0861b7430293a85065ecc64671c05742b166847e390f5955eaff819c1c8ecf88",
+    "activities.csv": "8bc559044cf8c22d02c6f3cdb519b2deff94e1fec124e217a148697eaad01615",
+    "gold.csv": "7d4c80ee51614ac230b0d0a8255737defe50e902f3e424aa619faf00bb610ee4"
+  },
+  "locked_at": "2026-11-30T17:38:58Z",
+  "note": "Hashed when the fixtures were built, before any slice 3 estimator, window or classifier code existed in jle/.",
+  "seed": 20261130,
+  "split_date": "2026-07-20",
+  "unobserved_below_threshold_not_exported": 7389
+}

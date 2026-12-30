@@ -1,0 +1,9 @@
+{
+  "change_sha256": "fc3eee7cf36ef36e819156dc1958b3a9bbc2adccb73c82f1502bbf1b327ff9fb",
+  "inputs": {
+    "train_actions": "74b06ae533172ff6ae31ef6c86ae24c5157089542e93e4c1e9c5833e78060247",
+    "train_activities": "4f8bd8bc194f0751ee0d49a576e65baf68e763f491b2a616aba99612fca56643"
+  },
+  "model": "none (deterministic rules)",
+  "run_id": "run-fc3eee7cf36e"
+}

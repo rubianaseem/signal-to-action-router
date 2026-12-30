@@ -1,0 +1,11 @@
+{
+  "_comment": "SYNTHETIC. Hand-written in the documented shape of a REST query response (totalSize, done, records with attributes, nextRecordsUrl). Not captured from a live org.",
+  "totalSize": 2400,
+  "done": false,
+  "records": [
+    {"attributes": {"type": "Task", "url": "/services/data/v62.0/sobjects/Task/00TSy0000000001AAA"}, "Id": "00TSy0000000001AAA", "Status": "Completed", "ActivityDate": "2026-11-03", "Description": null, "AccountId": "001Sy0000000001AAA", "OwnerId": "005Sy00000000AAA", "LastModifiedDate": "2026-11-03T09:12:44.000+0000", "Signal_Action_Id__c": "a-000417"},
+    {"attributes": {"type": "Task", "url": "/services/data/v62.0/sobjects/Task/00TSy0000000002AAA"}, "Id": "00TSy0000000002AAA", "Status": "In Progress", "ActivityDate": "2026-11-03", "Description": "Asked to reconnect in Q1", "AccountId": "001Sy0000000001AAA", "OwnerId": "005Sy00000000AAA", "LastModifiedDate": "2026-11-03T15:40:02.000+0000", "Signal_Action_Id__c": null},
+    {"attributes": {"type": "Task", "url": "/services/data/v62.0/sobjects/Task/00TSy0000000003AAA"}, "Id": "00TSy0000000003AAA", "Status": "Completed", "ActivityDate": "2026-11-04", "Description": "", "AccountId": null, "OwnerId": "005Sy00000000AAB", "LastModifiedDate": "2026-11-04T08:01:00.000+0000", "Signal_Action_Id__c": null}
+  ],
+  "nextRecordsUrl": "/services/data/v62.0/query/01gSy0000000001-2000"
+}
